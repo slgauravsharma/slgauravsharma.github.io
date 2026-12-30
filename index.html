@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaurav Sharma — Frontend Tech Lead</title>
+<meta name="claude:search" content="Portfolio of Gaurav Sharma, a frontend tech lead and full stack developer. It has about, skills, an experience timeline, certifications and contact sections in a navy and gold design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #5a5a5a;
+    --ink-faint: #999;
+    --surface: #fafaf8;
+    --surface-alt: #f2f0ec;
+    --surface-card: #ffffff;
+    --accent: #1a3a5c;
+    --accent-mid: #2d5f8a;
+    --accent-light: #e8f0f8;
+    --gold: #b8860b;
+    --gold-light: #fdf6e3;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15);
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-inner { max-width: 720px; }
+  .hero-eyebrow {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ink);
+  }
+  .hero-tagline {
+    font-size: 1.1rem; font-weight: 300; color: var(--ink-muted);
+    max-width: 540px; margin-bottom: 3rem; line-height: 1.8;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn-primary {
+    background: var(--accent); color: white;
+    padding: 0.75rem 1.75rem; border-radius: var(--radius-sm);
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    letter-spacing: 0.02em; transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border-strong); color: var(--ink);
+    padding: 0.75rem 1.75rem; border-radius: var(--radius-sm);
+    font-size: 0.9rem; font-weight: 400; text-decoration: none;
+    letter-spacing: 0.02em; transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex; gap: 3rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--ink-faint); margin-top: 0.25rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .hero-deco {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .hero-deco::before {
+    content: '';
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: block;
+  }
+
+  /* SECTIONS */
+  section { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--accent); margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 1rem; color: var(--ink-muted); line-height: 1.9; margin-bottom: 1.25rem; font-weight: 300; }
+  .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .highlight-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .highlight-card h3 { font-size: 0.85rem; font-weight: 500; color: var(--accent); margin-bottom: 0.25rem; letter-spacing: 0.03em; }
+  .highlight-card p { font-size: 0.9rem; color: var(--ink-muted); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-group {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .skill-group-title {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.78rem; font-weight: 500; padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+  }
+  .tag.highlight { background: var(--accent); color: white; }
+  .tag.gold { background: var(--gold-light); color: var(--gold); }
+
+  /* EXPERIENCE */
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 2rem; position: relative;
+    padding-bottom: 3rem;
+  }
+  .exp-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 200px;
+    top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: var(--border);
+    transform: translateX(-2.5rem);
+  }
+  .exp-meta { padding-top: 0.1rem; }
+  .exp-date { font-size: 0.78rem; color: var(--ink-faint); margin-bottom: 0.5rem; font-weight: 300; }
+  .exp-client { font-size: 0.8rem; font-weight: 500; color: var(--gold); letter-spacing: 0.04em; }
+  .exp-body {}
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; color: var(--accent); margin-bottom: 0.35rem;
+  }
+  .exp-org { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1rem; }
+  .exp-desc { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+  .exp-achievements { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+  .exp-achievements li {
+    font-size: 0.88rem; color: var(--ink);
+    padding-left: 1.1rem; position: relative; line-height: 1.65;
+  }
+  .exp-achievements li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 0.08em;
+  }
+  .exp-env {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+  }
+  .env-tag {
+    font-size: 0.72rem; color: var(--ink-faint); background: var(--surface-alt);
+    padding: 0.2rem 0.55rem; border-radius: 3px;
+  }
+  .dot {
+    position: absolute;
+    left: 200px;
+    top: 0.35rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(calc(-2.5rem - 4px));
+    z-index: 1;
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .cert-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--gold-light);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 500; color: var(--ink); line-height: 1.4; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.4rem;
+    text-decoration: none; color: var(--ink);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 36px; height: 36px; background: var(--accent-light);
+    border-radius: var(--radius-sm); display: flex; align-items: center;
+    justify-content: center; color: var(--accent); font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-link-info p { font-size: 0.75rem; color: var(--ink-faint); margin-bottom: 0.1rem; }
+  .contact-link-info span { font-size: 0.9rem; font-weight: 400; color: var(--ink); }
+  .contact-text p { font-size: 1.05rem; color: var(--ink-muted); font-weight: 300; line-height: 1.8; margin-bottom: 1.5rem; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--ink-faint);
+  }
+
+  /* DIVIDER */
+  .section-divider { border: none; border-top: 1px solid var(--border); max-width: 1100px; margin: 0 auto; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-item::after { display: none; }
+    .dot { display: none; }
+    .hero-deco { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  :root { color-scheme: light; padding: env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); }
+  html { scroll-padding-top: calc(60px + env(safe-area-inset-top,0px)); }
+  nav { padding-top: env(safe-area-inset-top,0px); height: calc(60px + env(safe-area-inset-top,0px)); }
+  .hero-stats { flex-wrap: wrap; }
+  @media (max-width: 560px) { .nav-logo { display: none; } .nav-links { width: 100%; justify-content: space-between; gap: 0.5rem; } }
+  .contact-link-info span { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Gaurav Sharma</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" style="position:relative; overflow:hidden;">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Frontend Tech Lead · 12+ Years</div>
+    <h1>Gaurav<br><em>Sharma</em></h1>
+    <p class="hero-tagline">
+      Crafting high-performance, accessible user interfaces at scale — from micro-frontend architectures to AI-integrated platforms across enterprise products.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View Experience →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Team Lead Roles</div>
+      </div>
+      <div>
+        <div class="stat-num">WCAG</div>
+        <div class="stat-label">2.1 AA Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-deco"></div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <h2>Architect of<br>modern web experiences</h2>
+      <p>
+        Over 12 years building scalable, accessible frontend systems across fintech, healthcare, e-commerce, media, and enterprise SaaS. I lead teams and shape architecture — from monorepo governance to module federation topology — while staying hands-on with code.
+      </p>
+      <p>
+        Currently a Fullstack Developer for Aritzia through Xebia, building eCommerce product discovery, cart, checkout and account features. Before that, I led a micro-frontend platform for Xfinity at Comcast through Capgemini. I care about developer experience, accessibility and bringing AI into frontend workflows.
+      </p>
+      <p>
+        Outside of TypeScript and React, I've worked with Angular, Vue, Node.js, multiple CMS platforms, and led teams across US, India, and offshore locations.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <h3>Leadership</h3>
+        <p>Led distributed and offshore teams, including a team of 7 developers, driving sprint planning, code reviews, and technical mentorship.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Accessibility Champion</h3>
+        <p>Deep expertise in WCAG 2.0/2.1 AA, Section 508, ARIA, JAWS, NVDA — ensuring inclusive experiences for all users.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>AI & GenAI Integration</h3>
+        <p>Hands-on with Cursor, Claude, Copilot, Google Gemini, MCP implementation, and LLM-powered UI components in production.</p>
+      </div>
+      <div class="highlight-card">
+        <h3>Full Delivery Lifecycle</h3>
+        <p>Inception to production — architecture, development, CI/CD, release management, incident response, and documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Skills</div>
+  <h2 style="margin-bottom:2.5rem;">Core Expertise</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-group">
+      <div class="skill-group-title">Core Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag highlight">React JS</span>
+        <span class="tag highlight">TypeScript</span>
+        <span class="tag highlight">Next.js</span>
+        <span class="tag">Angular</span>
+        <span class="tag">Vue.js</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">State Management</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Redux Toolkit</span>
+        <span class="tag highlight">Redux Saga</span>
+        <span class="tag">Zustand</span>
+        <span class="tag">React Query</span>
+        <span class="tag">Recoil</span>
+        <span class="tag">MobX</span>
+        <span class="tag">Vuex</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Styling & Design Systems</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Tailwind CSS</span>
+        <span class="tag">Material UI</span>
+        <span class="tag">Styled Components</span>
+        <span class="tag">SCSS / SASS</span>
+        <span class="tag">Radix UI</span>
+        <span class="tag">Chakra UI</span>
+        <span class="tag">Storybook</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Architecture & Tools</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Module Federation</span>
+        <span class="tag highlight">NX Monorepo</span>
+        <span class="tag">Webpack 5</span>
+        <span class="tag">Vite / SWC</span>
+        <span class="tag">GraphQL</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Micro-frontends</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Testing</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Jest</span>
+        <span class="tag highlight">React Testing Library</span>
+        <span class="tag">Cypress</span>
+        <span class="tag">Vitest</span>
+        <span class="tag">Enzyme</span>
+        <span class="tag">MSW</span>
+        <span class="tag">Accelq</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CMS & AI</div>
+      <div class="skill-tags">
+        <span class="tag gold">MCP</span>
+        <span class="tag gold">Claude / Copilot</span>
+        <span class="tag gold">Cursor / Gemini</span>
+        <span class="tag">Sitecore</span>
+        <span class="tag">Contentful</span>
+        <span class="tag">Contentstack</span>
+        <span class="tag">Optimizely</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CI/CD & Cloud</div>
+      <div class="skill-tags">
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Azure</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Accessibility</div>
+      <div class="skill-tags">
+        <span class="tag highlight">WCAG 2.1 AA</span>
+        <span class="tag">Section 508</span>
+        <span class="tag">ARIA</span>
+        <span class="tag">JAWS / NVDA</span>
+        <span class="tag">Axe</span>
+        <span class="tag">Siteimprove</span>
+        <span class="tag">ADA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 style="margin-bottom:3rem;">Professional Journey</h2>
+
+  <div class="exp-timeline">
+
+    <!-- Aritzia -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta"><div class="exp-date">Jun 2026 – Present</div><div class="exp-client">Aritzia / Xebia</div><div class="dot"></div></div>
+      <div class="exp-body">
+        <div class="exp-role">Fullstack Developer</div>
+        <div class="exp-org">E-Commerce Platform</div>
+        <div class="exp-desc">Customer-facing features for product discovery, shopping cart, checkout and account experiences.</div>
+        <ul class="exp-achievements"><li>Developed responsive, SEO-friendly eCommerce features with React, Next.js 16, TypeScript and Tailwind CSS</li><li>Built reusable, accessible components with shadcn/ui, aligned with the Aritzia eCommerce Design System</li><li>Managed application state with MobX and improved rendering performance</li><li>Optimized static asset delivery through SADE CDN to improve load times and Core Web Vitals</li></ul>
+        <div class="exp-env"><span class="env-tag">React</span><span class="env-tag">Next.js 16</span><span class="env-tag">TypeScript</span><span class="env-tag">Tailwind</span><span class="env-tag">shadcn/ui</span><span class="env-tag">MobX</span><span class="env-tag">React Query</span><span class="env-tag">Datadog</span><span class="env-tag">Storybook</span><span class="env-tag">Jest</span></div>
+      </div>
+    </div>
+
+    <!-- Comcast -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Oct 2025 – Mar 2026</div>
+        <div class="exp-client">Comcast / Capgemini</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Tech Lead</div>
+        <div class="exp-org">Xfinity Micro-Frontend Platform</div>
+        <div class="exp-desc">Monorepo-managed micro-frontend platform using Module Federation powering 15+ remote apps for Xfinity shopping, checkout, billing, and device management — built with React, TypeScript, Tailwind CSS, and Sitecore Headless JSS.</div>
+        <ul class="exp-achievements">
+          <li>Architected Nx monorepo governance: boundaries, tags, lint/TS baselines, feature flag lifecycle across 15+ remotes</li>
+          <li>Designed Module Federation topology — shell/host + remotes, runtime sharing, and versioned shared dependencies</li>
+          <li>Standardized state patterns: React Query (server), Redux Toolkit + Saga (domain), Zustand (cross-app ephemeral)</li>
+          <li>Led MCP (Model Context Protocol) implementation enabling scalable AI integration across frontend stack</li>
+          <li>Advanced WCAG 2.1 AA: focus management, ARIA patterns, keyboard trap prevention, automated CI checks</li>
+          <li>Built CI/CD with Nx affected builds, remote caching, parallelization, and release automation</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">TypeScript</span><span class="env-tag">NX</span><span class="env-tag">Module Federation</span><span class="env-tag">Redux Saga</span><span class="env-tag">Zustand</span><span class="env-tag">TanStack Query</span><span class="env-tag">Sitecore JSS 21</span><span class="env-tag">Tailwind</span><span class="env-tag">Storybook</span><span class="env-tag">MSW</span><span class="env-tag">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bagel Brands -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Mar 2025 – Oct 2025</div>
+        <div class="exp-client">Bagel Brands / Concentrix</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Web Lead Developer</div>
+        <div class="exp-org">Online Food Ordering Platform</div>
+        <div class="exp-desc">Led development of a retail online food ordering platform with pickup, delivery, loyalty rewards, and store locator features — integrating Yext, Paytronix, and PayPal.</div>
+        <ul class="exp-achievements">
+          <li>Built responsive, accessible UIs using React, TypeScript, Redux Toolkit, Material UI, and Styled Components</li>
+          <li>Integrated PayPal, Venmo, Fiserv, and Cybersource for secure checkout workflows</li>
+          <li>Remediated WCAG 2.1 AA accessibility issues across CMS and custom applications</li>
+          <li>Implemented performance monitoring with Azure App Insights and Grafana Dashboards</li>
+          <li>Followed TDD practices with React Testing Library and Vitest, achieving high unit test coverage</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">TypeScript</span><span class="env-tag">Redux Toolkit</span><span class="env-tag">Material UI</span><span class="env-tag">Vitest</span><span class="env-tag">Cypress</span><span class="env-tag">Azure App Insights</span><span class="env-tag">Grafana</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Michaels -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Jul 2024 – Jan 2025</div>
+        <div class="exp-client">Michaels Store</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Lead Developer</div>
+        <div class="exp-org">E-Commerce Platform — Arts & Crafts</div>
+        <div class="exp-desc">Led frontend development of Michaels' e-commerce platform — PLP, PDP, cart, CMS pages, product customization, and coupon integration — using React, Next.js, TypeScript, and AI-powered UI components.</div>
+        <ul class="exp-achievements">
+          <li>Developed LLM-powered UI components enabling natural language interactions and AI-driven content generation</li>
+          <li>Implemented SSR for PLP/CLP and CSR for PDP to optimize SEO performance</li>
+          <li>Contributed to micro-frontend architecture for Michaels and Makerplace applications</li>
+          <li>Maintained 95% code coverage with Vitest, Jest, and Cypress end-to-end testing</li>
+          <li>Measured and optimized page performance using Lighthouse, GCP Spanner, Datadog, and KongHQ</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">Next.js</span><span class="env-tag">TypeScript</span><span class="env-tag">Tailwind</span><span class="env-tag">Zustand</span><span class="env-tag">Chakra UI</span><span class="env-tag">Vitest</span><span class="env-tag">Cypress</span><span class="env-tag">GCP</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optum Rx -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">May 2023 – Mar 2024</div>
+        <div class="exp-client">Optum Rx / Publicis Sapient</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Lead Engineer</div>
+        <div class="exp-org">OPEX Fusion — Healthcare Web App</div>
+        <div class="exp-desc">Led development of OPEX Fusion, a cutting-edge web application for nurses streamlining medical report management with patient lookup, task management, assessments, and critical alerts — all within a unified React/Next.js platform.</div>
+        <ul class="exp-achievements">
+          <li>Architected UI codebase with React, Redux, Next.js, TypeScript, and Material UI</li>
+          <li>Supervised and mentored a team of 5 offshore frontend developers</li>
+          <li>Leveraged GraphQL to streamline feature development without direct server code changes</li>
+          <li>Used Accelq automation and Cypress for comprehensive end-to-end test coverage</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">Next.js</span><span class="env-tag">TypeScript</span><span class="env-tag">Redux</span><span class="env-tag">Material UI</span><span class="env-tag">GraphQL</span><span class="env-tag">Accelq</span><span class="env-tag">Azure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apple -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Jan 2023 – May 2023</div>
+        <div class="exp-client">Apple Inc / Wipro</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer — Technical Lead</div>
+        <div class="exp-org">Global Security — Internal Course Management</div>
+        <div class="exp-desc">Developed an internal application managing course certificates at Apple, featuring a dashboard, course enrollment tracking, and admin tools — leveraging Apple's design system (Bricks & Helios).</div>
+        <ul class="exp-achievements">
+          <li>Built web components using Stencil.js for modular, scalable solutions</li>
+          <li>Implemented multilingual language support via translation functionality</li>
+          <li>Leveraged Apple Design System for component consistency across the platform</li>
+          <li>Maintained state using Redux Toolkit and followed Agile methodology with regular scrum sessions</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">TypeScript</span><span class="env-tag">Stencil.js</span><span class="env-tag">Tailwind</span><span class="env-tag">Apple Design System</span><span class="env-tag">Redux Toolkit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ThoughtSpot -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Mar 2021 – Dec 2022</div>
+        <div class="exp-client">ThoughtSpot / Wipro</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer — Technical Lead</div>
+        <div class="exp-org">Business Intelligence & Analytics Platform</div>
+        <div class="exp-desc">Led a team of 7 on ThoughtSpot's powerful BI platform — building the React v2 migration, public SDK development, and GraphQL-powered analytics features enabling real-time data exploration for enterprise users.</div>
+        <ul class="exp-achievements">
+          <li>Built and published ThoughtSpot's public visual-embed-sdk to enable third-party app integrations</li>
+          <li>Led AngularJS-to-React migration and SDK development in TypeScript and ES6</li>
+          <li>Integrated Ag-grid, Highcharts, Material UI, and Antd for rich data visualizations</li>
+          <li>Used Gatsby for application documentation; NX monorepo for Angular application management</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">AngularJS</span><span class="env-tag">TypeScript</span><span class="env-tag">GraphQL</span><span class="env-tag">Gatsby</span><span class="env-tag">NX</span><span class="env-tag">SDK Development</span><span class="env-tag">Cypress</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Telus -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Dec 2018 – Mar 2021</div>
+        <div class="exp-client">Telus International</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Web UI Developer</div>
+        <div class="exp-org">KBA · G-360 ETL · Virtual Assistant</div>
+        <div class="exp-desc">Delivered multiple products at Telus: a Knowledge Base Automation app with rich content authoring (Slate.js), a G-360 ETL platform for BI integration (Power BI), and an AI-powered virtual assistant chatbot with NLP capabilities.</div>
+        <ul class="exp-achievements">
+          <li>Developed page builder using Slate.js with rich formatting and React-Bootstrap</li>
+          <li>Built ETL canvas interface for data pipeline visualization and operations</li>
+          <li>Developed AI chatbot frontend trained on text, video, and audio inputs</li>
+          <li>Deployed to AWS EC2 and configured S3 storage; followed WCAG 2.0/2.1 accessibility standards</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">Redux</span><span class="env-tag">Recoil</span><span class="env-tag">Node.js</span><span class="env-tag">AWS</span><span class="env-tag">Docker</span><span class="env-tag">WCAG 2.1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amelco -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2017 – Nov 2018</div>
+        <div class="exp-client">Amelco UK</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">React Developer</div>
+        <div class="exp-org">Bob Sportsbook — Live Betting Platform</div>
+        <div class="exp-desc">Built a real-time online sports betting system using WebSockets for live data streaming — managing bet data, player info, team details, and account management at scale.</div>
+        <ul class="exp-achievements">
+          <li>Implemented live data streaming via Socket.io for real-time betting updates</li>
+          <li>Integrated complex sports data APIs; built lazy-loading routes for performance</li>
+          <li>Secured application with JWT authentication; used MobX for reactive state management</li>
+          <li>Created RESTful API server using Node.js, Express, and Sequelize ORM with MySQL</li>
+        </ul>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">MobX</span><span class="env-tag">Node.js</span><span class="env-tag">Socket.io</span><span class="env-tag">MySQL</span><span class="env-tag">JWT</span><span class="env-tag">Antd</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earlier roles -->
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <div class="exp-date">2014 – 2017</div>
+        <div class="exp-client">Earlier Roles</div>
+        <div class="dot"></div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-role">Frontend Developer / Android Developer</div>
+        <div class="exp-org">Aavgo · Cynapta · ShaleenJobs · Universal Power Industries</div>
+        <div class="exp-desc">Worked across hotel SaaS (Aavgo), Azure management desktop tools using Electron.js + React (Cynapta/Cerebrata), Android job portal apps (ShaleenJobs), and industrial automation UI for drive programming (Universal Power Industries).</div>
+        <div class="exp-env">
+          <span class="env-tag">React</span><span class="env-tag">Electron.js</span><span class="env-tag">Android / Java</span><span class="env-tag">Redux</span><span class="env-tag">Azure</span><span class="env-tag">HTML/CSS</span><span class="env-tag">Machine Drive Programming</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION & CERTS -->
+<section id="certifications">
+  <div class="section-label">Education &amp; Certifications</div>
+  <div style="margin-bottom:2rem;">
+    <h2 style="margin-bottom:0.5rem;">Credentials</h2>
+    <p style="color:var(--ink-muted); font-size:0.95rem;">B.Tech in Electrical Engineering · Pacific Institute of Engineering, India · 2014</p>
+  </div>
+  <div class="cert-grid fade-in">
+    <div class="cert-card">
+      <div class="cert-icon">♿</div>
+      <div class="cert-name">Accessibility for Web Design</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎯</div>
+      <div class="cert-name">Introduction to UX Design for Accessibility &amp; WCAG 2.0</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔍</div>
+      <div class="cert-name">Advanced SEO: Developing an SEO-Friendly Website</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-grid fade-in">
+    <div class="contact-text">
+      <h2>Let's build something remarkable</h2>
+      <p>I'm open to senior frontend, tech lead, and architect roles — especially in teams building complex, scalable, accessible web applications. Let's connect.</p>
+      <a href="mailto:SL.gauravsharma@gmail.com" class="btn-primary" style="display:inline-flex; margin-top:0.5rem;">Send an Email →</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:SL.gauravsharma@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉</div>
+        <div class="contact-link-info">
+          <p>Email</p>
+          <span>SL.gauravsharma@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+17814560144" class="contact-link">
+        <div class="contact-link-icon">📱</div>
+        <div class="contact-link-info">
+          <p>Phone</p>
+          <span>+1 (781) 456-0144</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/slgauravsharma/" target="_blank" rel="noopener" class="contact-link">
+        <div class="contact-link-icon">in</div>
+        <div class="contact-link-info">
+          <p>LinkedIn</p>
+          <span>linkedin.com/in/slgauravsharma</span>
+        </div>
+      </a>
+      <a href="https://github.com/slgauravsharma" target="_blank" rel="noopener" class="contact-link">
+        <div class="contact-link-icon">⌥</div>
+        <div class="contact-link-info">
+          <p>GitHub</p>
+          <span>github.com/slgauravsharma</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Gaurav Sharma · Frontend Tech Lead · Built with care for every pixel and every user.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
